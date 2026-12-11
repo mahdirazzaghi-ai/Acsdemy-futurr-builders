@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آکادمی آینده‌سازان</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#f1f4f8;font-family:Tahoma,Arial}
+header{background:#111c2e;padding:24px 16px;border-bottom:2px solid #c6a34c;text-align:center}
+.logo{font-size:25px;font-weight:bold;color:#e8c66b}
+.sub{font-size:11px;color:#b4c0d0;margin-top:10px}
+main{max-width:850px;margin:auto;padding:15px}
+.panel{background:#111c2e;border:1px solid #293b52;border-radius:13px;padding:17px;margin-bottom:15px}
+h2{font-size:17px;color:#e8c66b}
+.price{font-size:22px;color:#e8c66b;margin:20px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{background:#1d2c43;color:white;border:1px solid #42536c;border-radius:8px;padding:11px;cursor:pointer}
+button.active{background:#92752d;border-color:#e8c66b}
+.chart{height:240px;border:1px dashed #526078;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:#aab6c8;padding:20px;line-height:2}
+.note{font-size:12px;color:#a9b5c7;line-height:2}
+footer{text-align:center;padding:22px;color:#8b98aa;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">آکادمی آینده‌سازان</div>
+<div class="sub">ACADEMY OF FUTURE BUILDERS</div>
+<div class="sub">تحلیل، آموزش، پیشرفت</div>
+</header>
+<main>
+<section class="panel">
+<h2>تحلیل قیمت تتر (USDT)</h2>
+<p class="note">واحد قیمت: تومان</p>
+<div class="price">قیمت فعلی: هنوز متصل نشده</div>
+<p class="note">آخرین به‌روزرسانی: —</p>
+</section>
+
+<section class="panel">
+<h2>انتخاب منبع قیمت</h2>
+<div class="row" id="exchanges">
+<button class="active">میانگین سه صرافی</button>
+<button>والکس</button>
+<button>نوبیتکس</button>
+<button>بیت‌پین</button>
+</div>
+<p id="exchangeText" class="note">نمایش: میانگین سه صرافی</p>
+</section>
+
+<section class="panel">
+<h2>بازه زمانی</h2>
+<div class="row" id="periods">
+<button class="active">۱ ساعته</button>
+<button>روزانه</button>
+<button>هفتگی</button>
+<button>ماهانه</button>
+</div>
+<p id="periodText" class="note">بازه انتخابی: ۱ ساعته</p>
+<div class="chart">
+نمودار پس از اتصال به داده‌های واقعی صرافی‌ها نمایش داده می‌شود.
+</div>
+</section>
+
+<section class="panel">
+<h2>ابزارهای تحلیل تکنیکال</h2>
+<div class="row">
+<button>خط روند</button>
+<button>کانال موازی</button>
+<button>فیبوناچی</button>
+<button>خط افقی</button>
+<button>حمایت و مقاومت</button>
+<button>میانگین متحرک</button>
+<button>RSI</button>
+<button>MACD</button>
+</div>
+<p class="note">ابزارهای رسم و ذخیره تحلیل در مراحل بعد فعال می‌شوند.</p>
+</section>
+
+<section class="panel">
+<h2>وضعیت سامانه</h2>
+<p class="note">اتصال به API صرافی‌ها: انجام نشده</p>
+<p class="note">تاریخچه قیمت: هنوز دریافت نشده</p>
+<p class="note">ذخیره تحلیل‌ها: هنوز فعال نشده</p>
+</section>
+</main>
+<footer>آکادمی آینده‌سازان | USDT Analyzer</footer>
+<script>
+function setup(id,textId,prefix){
+const buttons=document.querySelectorAll('#'+id+' button');
+buttons.forEach(button=>{
+button.addEventListener('click',()=>{
+buttons.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById(textId).textContent=prefix+button.textContent;
+});
+});
+}
+setup('exchanges','exchangeText','نمایش: ');
+setup('periods','periodText','بازه انتخابی: ');
+</script>
+</body>
+</html>
